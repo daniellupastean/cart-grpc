@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package cart;
+
+option go_package = "cart-grpc/pb";
+
+// Cart service definition
+service CartService {
+  // Get a cart by ID
+  rpc GetCart(GetCartRequest) returns (GetCartResponse);
+  
+  // Add an item to a cart
+  rpc AddItem(AddItemRequest) returns (AddItemResponse);
+  
+  // Update an item quantity in a cart
+  rpc UpdateItem(UpdateItemRequest) returns (UpdateItemResponse);
+  
+  // Remove an item from a cart
+  rpc RemoveItem(RemoveItemRequest) returns (RemoveItemResponse);
+}
+
+// Messages for GetCart
+message GetCartRequest {
+  string cart_id = 1;
+}
+
+message GetCartResponse {
+  Cart cart = 1;
+  string error = 2;
+}
+
+// Messages for AddItem
+message AddItemRequest {
+  string cart_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+
+message AddItemResponse {
+  Cart cart = 1;
+  string error = 2;
+}
+
+// Messages for UpdateItem
+message UpdateItemRequest {
+  string cart_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+
+message UpdateItemResponse {
+  Cart cart = 1;
+  string error = 2;
+}
+
+// Messages for RemoveItem
+message RemoveItemRequest {
+  string cart_id = 1;
+  string product_id = 2;
+}
+
+message RemoveItemResponse {
+  Cart cart = 1;
+  string error = 2;
+}
+
+// Cart data structure
+message Cart {
+  string id = 1;
+  map<string, int32> items = 2;
+}
